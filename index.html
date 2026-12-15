@@ -28,7 +28,8 @@ button,.pill,.bot{transition:transform 150ms var(--out),background-color 180ms e
 button:active,.pill:active,.bot:active{transform:scale(.97)}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
 img{display:block;width:100%;height:100%;object-fit:cover}
-:focus-visible{outline:3px solid #4986ff;outline-offset:3px}
+:focus{outline:none}
+.keyboard :is(button,a,summary):focus-visible{outline:2px solid #111;outline-offset:2px;box-shadow:0 0 0 2px #fff}
 .skip{position:fixed;top:10px;left:10px;padding:12px;background:white;z-index:5;transform:translateY(-150%)}
 .skip:focus{transform:none}
 header,nav,.tools,.brand,.pill,.bot,.bar,.switch,.controls,.tag,footer,.row,.photos,summary,.card h3,.story>summary{display:flex;align-items:center}
