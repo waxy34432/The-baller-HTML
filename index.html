@@ -182,7 +182,7 @@ dialog .pill{width:100%;margin:16px 0}
   .hero{height:clamp(565px,80svh,800px);padding-bottom:102px}
   .hero:before{background:linear-gradient(0deg,#000c,transparent 66%)}
   .slide img{object-position:72% top}
-  .slide:first-child img{object-position:78% top}
+  .slide.mentality img{object-position:78% top}
   .mask{display:block}.mask img:first-child{display:none}
   .controls{left:var(--pad);bottom:28px;gap:10px}.track{bottom:13px}
   .tag{margin-right:auto}.intro p{max-width:none;font-size:clamp(14px,4vw,18px);margin:8px 0 20px}
@@ -229,9 +229,9 @@ html.keyboard{scroll-behavior:auto}
 <main>
 <section class="hero" aria-label="Футболки THE BALLER">
 <div class="slides">
-<div class="slide active"><img data-photo="campaign.webp" alt="95% Mentality на футбольном поле" fetchpriority="high"></div>
-<div class="slide" aria-hidden="true"><img data-photo="field.webp" alt="Smolov на закате"></div>
-<div class="slide mask" aria-hidden="true"><img data-photo="23_1.jpg" alt=""><img data-photo="23_2.jpg" alt="Mask Off на модели"></div>
+<div class="slide active" data-model="20"><img data-photo="field.webp" alt="Smolov на закате" fetchpriority="high"></div>
+<div class="slide mentality" data-model="17" aria-hidden="true"><img data-photo="campaign.webp" alt="95% Mentality на футбольном поле"></div>
+<div class="slide mask" data-model="23" aria-hidden="true"><img data-photo="23_1.jpg" alt=""><img data-photo="23_2.jpg" alt="Mask Off на модели"></div>
 </div>
 <div class="intro">
 <h1>THE BALLER</h1>
@@ -239,7 +239,7 @@ html.keyboard{scroll-behavior:auto}
 <a class="pill" href="#collection">Смотреть коллекцию <svg><use href="#arrow"/></svg></a>
 </div>
 <div class="controls">
-<button class="tag" data-product="17" aria-live="polite"><span>95% MENTALITY</span><svg><use href="#plus"/></svg></button>
+<button class="tag" data-product="20" aria-live="polite"><span>SMOLOV</span><svg><use href="#plus"/></svg></button>
 <button data-step="-1" aria-label="Предыдущая модель"><svg><use href="#arrow"/></svg></button>
 <button data-step="1" aria-label="Следующая модель"><svg><use href="#arrow"/></svg></button>
 </div>
@@ -402,12 +402,13 @@ function activate(selector,index){
     item.setAttribute('aria-hidden',n!==index);
   });
 }
+const slideModels=Array.from(document.querySelectorAll(".slide"),item=>find(item.dataset.model));
 function changeSlide(step){
-  slide=(slide+step+models.length)%models.length;
+  slide=(slide+step+slideModels.length)%slideModels.length;
   activate('.slide',slide);
   $('.track i').style.transform='translateX('+slide*100+'%)';
-  $('.tag').dataset.product=models[slide].id;
-  $('.tag span').textContent=models[slide].name;
+  $('.tag').dataset.product=slideModels[slide].id;
+  $('.tag span').textContent=slideModels[slide].name;
 }
 document.addEventListener('keydown',()=>document.documentElement.classList.add('keyboard'));
 document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'));
