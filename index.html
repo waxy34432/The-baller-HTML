@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-type" content="product">
 <meta name="site-kind" content="other">
-<meta name="theme-color" content="#1c0b32">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="THE BALLER — футболки о футболе">
 <meta property="og:description" content="Три футболки, три истории с поля. Выберите свой принт и закажите в Telegram-боте.">
 <meta property="og:type" content="website">
@@ -206,34 +206,33 @@ dialog .pill{width:100%;margin:16px 0}
 html.keyboard{scroll-behavior:auto}
 .keyboard *,.keyboard *::before,.keyboard *::after,.keyboard dialog::backdrop{animation:none!important;transition:none!important}
 
-/* THE BALLER — violet and lime */
-:root{--ink:#1c0b32;--purple:#6023cf;--lime:#baff44;--paper:#f7f4ff;--lilac:#e7dffa}
-body,dialog{color:var(--ink);background:var(--paper)}
-header,footer{background:var(--ink);color:white}
+/* THE BALLER — black and lime */
+:root{color-scheme:dark;--lime:#baff44;--surface:#171717;--line:#323232}
+body,dialog,header,footer,.skip{color:#fafafa;background:#000}
+footer{border-top:1px solid var(--line)}
 .brand svg,.tag svg,.story[open]>summary,footer a:hover,header nav a:hover{color:var(--lime)}
-.bot,.hero .pill,#about .pill,b,.fav[aria-pressed=true]{background:var(--lime);color:var(--ink)}
-.hero:before{background:linear-gradient(90deg,#260951da 0%,#4a139a70 38%,transparent 66%),linear-gradient(0deg,#1c053dbd,transparent 48%)}
+.bot,.pill,.hero .pill,#about .pill,b,.fav[aria-pressed=true]{background:var(--lime);color:#080808}
+.hero:before{background:linear-gradient(90deg,#0008,transparent 65%),linear-gradient(0deg,#000b,transparent 48%)}
 .track i{background:var(--lime)}
-[data-step]{background:#240b4659}
-.switch,.close,.gallery,.frame{background:var(--lilac)}
-.switch:before,.pill{background:var(--purple)}
-.card h3 svg,.link,#delivery details a,summary:after{color:var(--purple)}
-small,.note{color:#56496a}
-#about{background:#321062}
-.story{border-color:#704aa0}
-.story>summary{color:#d1bafa}
-.story p{color:#f3edff}
-.photos button[aria-pressed=true]{outline-color:var(--purple)}
-dialog::backdrop{background:#14032699}
+[data-step]{background:#0005}
+.switch,.close,.gallery,.frame{background:var(--surface)}
+.switch:before{background:var(--lime)}
+.switch button[aria-pressed=true]{color:#080808}
+.fav{background:#111e;color:white}
+.card h3 svg,.link,#delivery details a,summary:after{color:var(--lime)}
+small,.note,.story>summary{color:#bbb}
+#about{background:#101010}
+.story,#delivery details,.row{border-color:var(--line)}
+.photos button[aria-pressed=true]{outline-color:var(--lime)}
+dialog{background:#0b0b0b}
+dialog::backdrop{background:#000b}
 @starting-style{dialog[open]::backdrop{background:transparent}}
 @media(hover:hover) and (pointer:fine){
-  .tools button:hover{background:#48257a}
-  .close:hover,.fav:hover{background:#dbcaff}
-  .bot:hover,.hero .pill:hover,#about .pill:hover,[data-step]:hover,.fav[aria-pressed=true]:hover{background:#d4ff8d;color:var(--ink)}
-  .pill:hover{background:#4813a7}
+  .tools button:hover,.close:hover,.fav:hover{background:#333}
+  .bot:hover,.pill:hover,.hero .pill:hover,#about .pill:hover,[data-step]:hover,.fav[aria-pressed=true]:hover{background:#d4ff8d;color:#080808}
 }
 @media(max-width:680px){
-  .hero:before{background:linear-gradient(0deg,#1d053ef7,#40107f99 34%,transparent 66%)}
+  .hero:before{background:linear-gradient(0deg,#000f,#0008 36%,transparent 68%)}
 }
 </style>
 </head>
