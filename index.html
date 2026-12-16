@@ -25,7 +25,7 @@ a,button{color:inherit;text-decoration:none;cursor:pointer}
 button{border:0;padding:0;background:none;font:inherit}
 button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,.pill,.bot{transition:transform 150ms var(--out),background-color 180ms ease,color 180ms ease}
-button:active,.pill:active,.bot:active{transform:scale(.97)}
+button:not(.card>button:first-child):active,.pill:active,.bot:active{transform:scale(.97)}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
 img{display:block;width:100%;height:100%;object-fit:cover}
 :focus{outline:none}
@@ -55,8 +55,13 @@ b{position:absolute;right:0;top:0;background:#111;color:white;min-width:17px;bor
 .slides,.slide,.hero:before,.story-art img{position:absolute;inset:0}
 .slides{z-index:-2}
 .hero:before{content:'';background:linear-gradient(0deg,#0009,transparent 50%),linear-gradient(90deg,#0003,transparent 65%);z-index:-1}
-.slide,.story-art img{opacity:0;transition:opacity 380ms ease,transform 650ms var(--out);transform:scale(1.035)}
-.slide.active,.story-art img.active{opacity:1;transform:none}
+/* Fade just the outgoing layer over a fully opaque new frame. */
+.slide,.story-art img,.gallery img{opacity:0;pointer-events:none}
+.slide.active,.story-art img.active,.gallery img.active{opacity:1;pointer-events:auto}
+.slide.outgoing,.story-art img.outgoing,.gallery img.outgoing{
+  z-index:1;transition:opacity 360ms cubic-bezier(.37,0,.25,1)
+}
+.story-art,.gallery{isolation:isolate}
 .slide img{object-position:58% 30%}
 .mask{display:grid;grid-template-columns:55% 45%;background:black}
 .mask img{min-height:0;min-width:0;object-position:center 25%}
@@ -69,13 +74,13 @@ h1{font:400 11vw/1.06 Anton,Impact,sans-serif;letter-spacing:-.035em;margin-left
 [data-step]{border:1px solid #fffb;background:#0002}
 [data-step="-1"] svg{transform:rotate(180deg)}
 .track{position:absolute;left:var(--pad);right:var(--pad);bottom:1.8vw;height:2px;background:#ffffff55}
-.track i{display:block;width:33.333%;background:white;height:100%;transition:transform 360ms var(--move)}
+.track i{display:block;width:33.333%;background:white;height:100%;transition:transform 360ms cubic-bezier(.37,0,.25,1)}
 @keyframes rise{from{transform:translateY(25px);opacity:0}}
 @keyframes settle{from{transform:scale(1.055)}}
 .intro>*{animation:rise 640ms var(--out) backwards}
 .intro p{animation-delay:70ms}
 .intro .pill{animation-delay:125ms}
-.slides{animation:settle 1s var(--out)}
+.slides{animation:settle 850ms var(--out)}
 
 /* Collection */
 #collection,#delivery{padding:clamp(40px,4vw,82px) var(--pad) 6vw}
@@ -127,20 +132,21 @@ footer{padding-block:52px;gap:26px;flex-wrap:wrap;font-size:14px}
 footer .brand{margin-right:auto}
 
 /* Product sheet */
+html{scrollbar-gutter:stable}
 body:has(dialog[open]){overflow:hidden}
 dialog{margin:0 0 0 auto;max-width:100%;width:510px;height:100%;max-height:100%;padding:28px;border:none;transition:transform 360ms var(--drawer),display 360ms allow-discrete,overlay 360ms allow-discrete}
 dialog:not([open]){transform:translateX(100%);transition-duration:240ms}
-dialog::backdrop{background:#0007;transition:background-color 240ms,display 240ms allow-discrete,overlay 240ms allow-discrete}
-dialog:not([open])::backdrop{background:transparent}
-@starting-style{dialog[open]{transform:translateX(100%)}dialog[open]::backdrop{background:transparent}}
+dialog::backdrop{opacity:1;transition:opacity 240ms ease,display 240ms allow-discrete,overlay 240ms allow-discrete}
+dialog:not([open])::backdrop{opacity:0}
+@starting-style{dialog[open]{transform:translateX(100%)}dialog[open]::backdrop{opacity:0}}
 .close{position:absolute;top:18px;right:14px;z-index:2;background:#f4f4f4}
 .close svg{transform:rotate(45deg)}
 dialog h2{font-size:30px;margin:0 32px 24px 0}
 dialog nav{align-items:flex-start;flex-direction:column;font-size:22px;gap:6px}
 dialog .pill{width:100%;margin:16px 0}
 .gallery{height:min(45svh,510px);background:#f6f6f6;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom}
-.gallery img{position:absolute;inset:0;object-fit:contain;opacity:0;transition:opacity 220ms ease,transform 250ms var(--out);transform:scale(.985)}
-.gallery .active{opacity:1;transform:none}
+.gallery img{position:absolute;inset:0;object-fit:contain;background:var(--surface)}
+.gallery img.outgoing{transition-duration:220ms}
 .photos{gap:10px;margin:14px 0 22px}
 .photos img{width:56px;height:64px}
 .photos button[aria-pressed=true]{outline:2px solid #111;outline-offset:2px}
@@ -204,7 +210,7 @@ dialog .pill{width:100%;margin:16px 0}
   *,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important}
 }
 html.keyboard{scroll-behavior:auto}
-.keyboard *,.keyboard *::before,.keyboard *::after,.keyboard dialog::backdrop{animation:none!important;transition:none!important}
+.keyboard :is(button,a,summary){transition:none}
 
 /* THE BALLER — black and lime */
 :root{color-scheme:dark;--lime:#baff44;--surface:#171717;--line:#323232}
@@ -226,7 +232,7 @@ small,.note,.story>summary{color:#bbb}
 .photos button[aria-pressed=true]{outline-color:var(--lime)}
 dialog{background:#0b0b0b}
 dialog::backdrop{background:#000b}
-@starting-style{dialog[open]::backdrop{background:transparent}}
+
 @media(hover:hover) and (pointer:fine){
   .tools button:hover,.close:hover,.fav:hover{background:#333}
   .bot:hover,.pill:hover,.hero .pill:hover,#about .pill:hover,[data-step]:hover,.fav[aria-pressed=true]:hover{background:#d4ff8d;color:#080808}
@@ -416,7 +422,6 @@ document.addEventListener('click',event=>{
     mode=Number(d.mode);
     $('#collection').classList.toggle('on-model',mode===2);
     document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===button));
-    render();
   }
   if(d.fav){
     const id=Number(d.fav);
@@ -431,7 +436,10 @@ document.addEventListener('click',event=>{
   }
 });
 function activate(selector,index){
-  document.querySelectorAll(selector).forEach((item,n)=>{
+  const items=document.querySelectorAll(selector);
+  if(items[index].classList.contains('active'))return;
+  items.forEach((item,n)=>{
+    item.classList.toggle('outgoing',item.classList.contains('active'));
     item.classList.toggle('active',n===index);
     item.setAttribute('aria-hidden',n!==index);
   });
