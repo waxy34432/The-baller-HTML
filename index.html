@@ -234,6 +234,11 @@ dialog::backdrop{background:#000b}
 @media(max-width:680px){
   .hero:before{background:linear-gradient(0deg,#000f,#0008 36%,transparent 68%)}
 }
+
+/* Discourage casual copying without blocking links or touch navigation. */
+body,dialog,button,summary{-webkit-user-select:none;user-select:none}
+img,.hero,.frame,.gallery,.story-art{-webkit-touch-callout:none;-webkit-user-drag:none}
+input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body id="top">
@@ -474,6 +479,20 @@ stories.forEach((story,index)=>{
     activate('.story-art img',index);
   });
 });
+
+function editableTarget(event){
+  const el=event.target;
+  return el.isContentEditable || el.closest?.('input,textarea');
+}
+document.addEventListener('copy',event=>{
+  if(!editableTarget(event))event.preventDefault();
+});
+for(const type of ['contextmenu','dragstart']){
+  document.addEventListener(type,event=>{
+    if(event.target.closest?.('img,.frame,.gallery,.story-art,.hero') &&
+       !event.target.closest('a'))event.preventDefault();
+  });
+}
 </script>
 </body></html>
 
