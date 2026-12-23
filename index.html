@@ -332,8 +332,8 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
 </div></section>
 <section id="delivery"><img data-photo="17_2.jpg" width="645" height="800" alt="Футболка 95% Mentality на игроке с мячом"><div><h2>Заказ и доставка</h2>
 <details><summary>Как оформить заказ?</summary>Заказы принимаем только через <a href="https://t.me/TheBaller_bot">Telegram-бота</a>. Нажмите «Старт», затем «Все футболки». Выберите модель, укажите размер и данные для доставки. Бот пришлёт ссылку для оплаты через ЮKassa.</details>
-<details><summary>Как выбрать размер?</summary>Для BROTHERHOOD можно выбрать любой размер при предзаказе. Замеры покажет бот. Для остальных футболок доступны S, M и L, ссылки на замеры есть в карточках. Сравните замеры с футболкой, которая хорошо на вас сидит.</details>
-<details><summary>Какие есть способы доставки?</summary>СДЭК до пункта выдачи или Яндекс Доставка по адресу. Стоимость и срок зависят от города. Уточните их при заказе.</details>
+<details><summary>Как выбрать размер?</summary>Все футболки можно заказать в любом размере. Бот покажет замеры при оформлении заказа. Сравните замеры с футболкой, которая хорошо на вас сидит.</details>
+<details><summary>Какие есть способы доставки?</summary>СДЭК до пункта выдачи или Яндекс Доставка по адресу. Срок доставки зависит от города. Уточните его при заказе.</details>
 <a class="pill btn" href="https://t.me/TheBaller_bot">Открыть Telegram-бота ↗</a></div></section>
 </main>
 <footer id="contacts">
@@ -366,7 +366,7 @@ function loadPhotos(root){
 loadPhotos(document);
 const defaultViews=['На вешалке','Принт крупно','На модели'];
 const models = [
-  {id:52,name:'BROTHERHOOD',views:['У ворот','В раздевалке'],preorder:'3 000 ₽'},
+  {id:52,name:'BROTHERHOOD',views:['У ворот','В раздевалке'],preorder:true},
   {id:17,name:'95% MENTALITY'},
   {id:20,name:'SMOLOV'},
   {id:23,name:'MASK OFF'}
@@ -395,7 +395,7 @@ function render(){
     <article class="card">
       <button data-product="${id}">
         <span class="frame"><img data-photo="${photo(id)}" alt="Футболка ${name}"><img class="worn" data-photo="${photo(id,views.length-1)}" alt="" decoding="async"></span>
-        <h3>${name} ${icon("arrow")}</h3><small>${preorder?'<span class="preorder">Предзаказ</span> · Любой размер':'Чёрная · S / M / L'}</small>
+        <h3>${name} ${icon("arrow")}</h3><small>${preorder?'<span class="preorder">Предзаказ</span>':'Чёрная'} · Любой размер</small>
       </button>
       ${favoriteButton(id)}
     </article>`).join('');
@@ -414,15 +414,12 @@ function show(view){
   } else if(view==='product'){
     const {id,name,views=defaultViews,preorder}=current;
     const initial=mode===0?0:views.length-1;
-    const details=preorder
-      ? `<span class="preorder">Предзаказ · ${preorder}</span><br>Любой размер. Замеры при оформлении в боте.`
-      : `S / M / L · <a class="link" href="https://t.me/theballer_ru/${id}" target="_blank" rel="noopener">Замеры в комментариях ↗</a>`;
     title=name;
     const back=previous==='favorites'?'<button class="back" data-show="favorites">← В избранное</button>':'';
     content=`${back}<article><div class="gallery">${views.map((view,n)=>`<img class="${n===initial?'active':''}" data-photo="${photo(id,n)}" alt="${name} — ${view}" aria-hidden="${n!==initial}">`).join('')}</div>${favoriteButton(id)}</article>
       <div class="photos">${views.map((view,n)=>`<button data-image="${n}" aria-pressed="${n===initial}"><img data-photo="${photo(id,n)}" alt="${view}"></button>`).join('')}</div>
-      ${details}
-      <p class="note">В боте нажмите «Все футболки» и выберите ${name}. Укажите размер и способ доставки. Бот пришлёт ссылку для оплаты через ЮKassa.</p>
+      ${preorder?'<span class="preorder">Предзаказ</span> · ':''}Любой размер
+      <p class="note">В боте нажмите «Все футболки» и выберите ${name}. При оформлении бот покажет замеры и предложит указать размер и способ доставки. Затем вы получите ссылку на оплату через ЮKassa.</p>
       <a class="pill btn" href="https://t.me/TheBaller_bot">${preorder?'Предзаказ':'Заказать'} в Telegram-боте ↗</a>`;
   } else if(view==='favorites'){
     title='Избранное';
