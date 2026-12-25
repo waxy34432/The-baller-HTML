@@ -138,6 +138,9 @@ summary::-webkit-details-marker{display:none}
 #delivery details a,.link{text-decoration:underline;text-underline-offset:3px}
 footer{padding-block:52px;gap:26px;flex-wrap:wrap;font-size:14px}
 footer .brand{margin-right:auto}
+.site-copyright{flex:0 0 100%;width:100%;text-align:center;border-top:1px solid var(--line);padding-top:20px;margin-top:8px;color:#aaa;font-size:13px;line-height:1.6}
+.site-copyright span{display:block}
+.site-copyright .credit{color:#fafafa;font-size:12px;letter-spacing:.04em}
 
 /* Product sheet */
 html{scrollbar-gutter:stable}
@@ -255,6 +258,8 @@ dialog::backdrop{background:#000b}
 body,dialog,button,summary{-webkit-user-select:none;user-select:none}
 img,.hero,.frame,.gallery,.story-art{-webkit-touch-callout:none;-webkit-user-drag:none}
 input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
+/* Visible attribution on photographs; never capture clicks, swipes or keyboard input. */
+.frame::after,.gallery::after{content:'© THE BALLER';position:absolute;right:10px;bottom:10px;z-index:1;padding:4px 7px;border-radius:4px;background:#0009;color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1.25;pointer-events:none;user-select:none}
 </style>
 </head>
 <body id="top">
@@ -341,7 +346,8 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
 <footer id="contacts">
 <a class="brand" href="#top"><svg><use href="#crown"/></svg>THE BALLER</a>
 <a href="https://t.me/theballer_manager">Поддержка ↗</a><a href="https://t.me/TheBaller_bot">Бот для заказа ↗</a><a href="https://t.me/theballer_ru">Telegram ↗</a><a href="https://www.tiktok.com/@theballer_ru">TikTok ↗</a>
-<a href="#top" aria-label="Наверх">Наверх ↑</a></footer>
+<a href="#top" aria-label="Наверх">Наверх ↑</a>
+<div class="site-copyright"><span>Все права защищены ©</span><span class="credit">by waxy00</span></div></footer>
 <dialog aria-labelledby="heading"><button class="close" aria-label="Закрыть"><svg><use href="#plus"/></svg></button><div id="panel"></div></dialog>
 <script>
 const images={
