@@ -38,6 +38,7 @@ header,footer{padding-inline:var(--pad)}
 header{height:72px}
 .brand{font:25px/1 Anton,Impact,sans-serif;letter-spacing:-.7px;gap:8px;white-space:nowrap}
 .brand svg{width:34px;height:30px}
+.brand-mark{font:600 .5em/1 Arial,sans-serif;vertical-align:super;letter-spacing:0;margin-left:2px}
 nav{gap:2.5vw;font-size:15px;font-weight:600}
 nav a,footer a:not(.brand){position:relative;padding:12px 0}
 nav a:after,footer a:not(.brand):after{content:'';position:absolute;inset:auto 0 8px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 220ms var(--out)}
@@ -259,7 +260,7 @@ body,dialog,button,summary{-webkit-user-select:none;user-select:none}
 img,.hero,.frame,.gallery,.story-art{-webkit-touch-callout:none;-webkit-user-drag:none}
 input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
 /* Visible attribution on photographs; never capture clicks, swipes or keyboard input. */
-.frame::after,.gallery::after{content:'© THE BALLER';position:absolute;right:10px;bottom:10px;z-index:1;padding:4px 7px;border-radius:4px;background:#0009;color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1.25;pointer-events:none;user-select:none}
+.frame::after,.gallery::after{content:'© THE BALLER™';position:absolute;right:10px;bottom:10px;z-index:1;padding:4px 7px;border-radius:4px;background:#0009;color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;line-height:1.25;pointer-events:none;user-select:none}
 </style>
 </head>
 <body id="top">
@@ -273,7 +274,7 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
 <symbol id="crown" viewBox="0 0 36 26"><path fill="currentColor" stroke="none" d="M0 5 11 11 18 0 25 11 36 5 30 24H6Z"/></symbol>
 </svg>
 <header>
-<a class="brand" href="#top"><svg><use href="#crown"/></svg>THE BALLER</a>
+<a class="brand" href="#top"><svg><use href="#crown"/></svg><span>THE BALLER<sup class="brand-mark">™</sup></span></a>
 <nav><a href="#collection">Коллекция</a><a href="#about">Истории принтов</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
 <div class="tools">
 <button data-show="favorites" aria-label="Избранное"><svg><use href="#heart"/></svg><b></b></button>
@@ -344,7 +345,7 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text}
 <a class="pill btn" href="https://t.me/TheBaller_bot">Открыть Telegram-бота ↗</a></div></section>
 </main>
 <footer id="contacts">
-<a class="brand" href="#top"><svg><use href="#crown"/></svg>THE BALLER</a>
+<a class="brand" href="#top"><svg><use href="#crown"/></svg><span>THE BALLER<sup class="brand-mark">™</sup></span></a>
 <a href="https://t.me/theballer_manager">Поддержка ↗</a><a href="https://t.me/TheBaller_bot">Бот для заказа ↗</a><a href="https://t.me/theballer_ru">Telegram ↗</a><a href="https://www.tiktok.com/@theballer_ru">TikTok ↗</a>
 <a href="#top" aria-label="Наверх">Наверх ↑</a>
 <div class="site-copyright"><span>Все права защищены ©</span><span class="credit">by waxy00</span></div></footer>
