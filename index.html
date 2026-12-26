@@ -471,13 +471,13 @@ function show(view){
     const {id,name,views=defaultViews}=current;
     const modelIndex=views.includes('На модели')?views.length-1:-1;
     const modelOnly=mode===2 && modelIndex!==-1;
-    const shownViews=views.map((label,index)=>({label,index})).filter(({index})=>!modelOnly||index===modelIndex);
+    const shownViews=views.map((label,index)=>({label,index}));
     const campaignOnly=modelOnly&&(id===17||id===20);
-    const initial=0;
+    const initial=modelOnly?modelIndex:0;
     title=name;
     const back=previous==='favorites'?'<button class="back" data-show="favorites">← В избранное</button>':'';
-    content=`${back}<article${campaignOnly?' class="campaign-product"':''}><div class="gallery${modelOnly?' single-model':''}${campaignOnly?' campaign-only':''}">${shownViews.map(({label,index},n)=>`<img class="${n===initial?'active':''}" data-photo="${photo(id,index)}" alt="${name} — ${label}" aria-hidden="${n!==initial}">`).join('')}</div>${favoriteButton(id)}</article>
-      ${modelOnly?'':`<div class="photos">${shownViews.map(({label,index},n)=>`<button data-image="${n}" aria-pressed="${n===initial}"><img data-photo="${photo(id,index)}" alt="${label}"></button>`).join('')}</div>`}
+    content=`${back}<article${campaignOnly?' class="campaign-product"':''}><div class="gallery${campaignOnly?' campaign-only':''}">${shownViews.map(({label,index},n)=>`<img class="${n===initial?'active':''}" data-photo="${photo(id,index)}" alt="${name} — ${label}" aria-hidden="${n!==initial}">`).join('')}</div>${favoriteButton(id)}</article>
+      <div class="photos">${shownViews.map(({label,index},n)=>`<button data-image="${n}" aria-pressed="${n===initial}"><img data-photo="${photo(id,index)}" alt="${label}"></button>`).join('')}</div>
       <span class="preorder">${productStatus}</span> · Любой размер<span class="product-price">${productPrice}</span>
       <p class="note">В боте нажмите «Все футболки» и выберите ${name}. При оформлении бот покажет замеры и предложит указать размер и способ доставки. Затем вы получите ссылку на оплату через ЮKassa.</p>
       <a class="pill btn" href="https://t.me/TheBaller_bot">Предзаказ в Telegram-боте ↗</a>`;
