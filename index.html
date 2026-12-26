@@ -165,6 +165,12 @@ dialog nav{align-items:flex-start;flex-direction:column;font-size:22px;gap:6px}
 dialog .pill{width:100%;margin:16px 0}
 .gallery{height:min(45svh,510px);background:#f6f6f6;position:relative;overflow:hidden;touch-action:pan-y pinch-zoom}
 .gallery img{position:absolute;inset:0;object-fit:contain;background:var(--surface);transition-duration:270ms}
+.gallery.single-model{margin-bottom:20px}
+.campaign-product{width:min(100%,30svh,340px);margin-inline:auto}
+.gallery.campaign-only{width:100%}
+.gallery img[data-photo="17_3.jpg"],.gallery img[data-photo="20_3.jpg"]{object-fit:cover;width:min(100%,30svh,340px);left:50%;right:auto;transform:translateX(-50%)}
+.gallery img[data-photo="17_3.jpg"]{object-position:85% center}
+.gallery img[data-photo="20_3.jpg"]{object-position:74% center}
 .photos{gap:10px;margin:14px 0 22px}
 .photos img{width:56px;height:64px}
 .photos button[aria-pressed=true]{outline:2px solid #111;outline-offset:2px}
@@ -413,8 +419,8 @@ const productPrice='2 700 ₽';
 const productStatus='По предзаказу';
 const models = [
   {id:52,name:'BROTHERHOOD',views:['У ворот','В раздевалке']},
-  {id:17,name:'95% MENTALITY',views:[...defaultViews,'На модели — фотосессия']},
-  {id:20,name:'SMOLOV',views:[...defaultViews,'На модели — фотосессия']},
+  {id:17,name:'95% MENTALITY'},
+  {id:20,name:'SMOLOV'},
   {id:23,name:'MASK OFF (Ч/Б)'},
   {id:1004,name:'MASK OFF (КРАСНАЯ)',views:['У ворот','В раздевалке'],alternateOnly:true},
   {id:1001,name:'NO PRESSURE',views:['У ворот','В раздевалке'],alternateOnly:true},
@@ -425,7 +431,7 @@ const find = id => models.find(item=>item.id===Number(id));
 const $ = selector => document.querySelector(selector);
 const dialog = $('dialog');
 const panel = $('#panel');
-const photo = (id,index=0) => id+'_'+index+'.jpg';
+const photo = (id,index=0) => id+'_'+((id===17||id===20)&&index===2?3:index)+'.jpg';
 const icon = name => '<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 let mode=0, slide=0, current, page, favorites=[];
 try {
@@ -464,11 +470,14 @@ function show(view){
   } else if(view==='product'){
     const {id,name,views=defaultViews}=current;
     const modelIndex=views.includes('На модели')?views.length-1:-1;
-    const initial=mode===2 && modelIndex!==-1?modelIndex:0;
+    const modelOnly=mode===2 && modelIndex!==-1;
+    const shownViews=views.map((label,index)=>({label,index})).filter(({index})=>!modelOnly||index===modelIndex);
+    const campaignOnly=modelOnly&&(id===17||id===20);
+    const initial=0;
     title=name;
     const back=previous==='favorites'?'<button class="back" data-show="favorites">← В избранное</button>':'';
-    content=`${back}<article><div class="gallery">${views.map((view,n)=>`<img class="${n===initial?'active':''}" data-photo="${photo(id,n)}" alt="${name} — ${view}" aria-hidden="${n!==initial}">`).join('')}</div>${favoriteButton(id)}</article>
-      <div class="photos">${views.map((view,n)=>`<button data-image="${n}" aria-pressed="${n===initial}"><img data-photo="${photo(id,n)}" alt="${view}"></button>`).join('')}</div>
+    content=`${back}<article${campaignOnly?' class="campaign-product"':''}><div class="gallery${modelOnly?' single-model':''}${campaignOnly?' campaign-only':''}">${shownViews.map(({label,index},n)=>`<img class="${n===initial?'active':''}" data-photo="${photo(id,index)}" alt="${name} — ${label}" aria-hidden="${n!==initial}">`).join('')}</div>${favoriteButton(id)}</article>
+      ${modelOnly?'':`<div class="photos">${shownViews.map(({label,index},n)=>`<button data-image="${n}" aria-pressed="${n===initial}"><img data-photo="${photo(id,index)}" alt="${label}"></button>`).join('')}</div>`}
       <span class="preorder">${productStatus}</span> · Любой размер<span class="product-price">${productPrice}</span>
       <p class="note">В боте нажмите «Все футболки» и выберите ${name}. При оформлении бот покажет замеры и предложит указать размер и способ доставки. Затем вы получите ссылку на оплату через ЮKassa.</p>
       <a class="pill btn" href="https://t.me/TheBaller_bot">Предзаказ в Telegram-боте ↗</a>`;
@@ -594,7 +603,9 @@ document.addEventListener('pointerup',e=>{
   const step=dx<0?1:-1;
   if(area.matches('.hero'))changeSlide(step);
   else{
-    const index=Number($('.photos [aria-pressed=true]').dataset.image);
+    const selected=$('.photos [aria-pressed=true]');
+    if(!selected)return;
+    const index=Number(selected.dataset.image);
     const photos=panel.querySelectorAll('[data-image]');
     photos[(index+step+photos.length)%photos.length].click();
   }
