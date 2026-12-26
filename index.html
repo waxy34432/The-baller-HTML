@@ -99,6 +99,7 @@ article{position:relative}
 .frame img{position:absolute;inset:0;transition:transform 280ms var(--out),opacity 240ms ease}
 .worn{opacity:0}
 .on-model .worn{opacity:1}
+.on-model #products .card:not(.has-model){display:none}
 .alternate-label{display:none;position:absolute;left:8px;top:8px;color:#fff;background:#000b;padding:4px 6px;font-size:10px;border-radius:4px;z-index:1}.on-model .alternate-label{display:block}
 .fav{position:absolute;background:white;top:14px;right:14px}
 .fav svg{width:21px;transition:transform 160ms var(--out)}
@@ -436,7 +437,7 @@ function render(){
     return;
   }
   $('#products').innerHTML=models.map(({id,name,views=defaultViews,alternateOnly=false})=>`
-    <article class="card">
+    <article class="card${views.includes('На модели')?' has-model':''}">
       <button data-product="${id}">
         <span class="frame"><img data-photo="${photo(id)}" alt="Футболка ${name}"><img class="worn" data-photo="${photo(id,views.length-1)}" alt="" decoding="async">${alternateOnly?'<span class="alternate-label">Другой ракурс</span>':''}</span>
         <h3>${name} ${icon("arrow")}</h3><small><span class="preorder">${productStatus}</span> · Любой размер</small><span class="product-price">${productPrice}</span>
@@ -457,7 +458,8 @@ function show(view){
     content=$('nav').outerHTML;
   } else if(view==='product'){
     const {id,name,views=defaultViews}=current;
-    const initial=mode===0?0:views.length-1;
+    const modelIndex=views.indexOf('На модели');
+    const initial=mode===2 && modelIndex!==-1?modelIndex:0;
     title=name;
     const back=previous==='favorites'?'<button class="back" data-show="favorites">← В избранное</button>':'';
     content=`${back}<article><div class="gallery">${views.map((view,n)=>`<img class="${n===initial?'active':''}" data-photo="${photo(id,n)}" alt="${name} — ${view}" aria-hidden="${n!==initial}">`).join('')}</div>${favoriteButton(id)}</article>
